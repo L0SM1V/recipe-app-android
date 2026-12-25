@@ -1,8 +1,15 @@
 package rs.ftn.recipeapp;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -13,13 +20,21 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 import rs.ftn.recipeapp.data.seed.DatabaseSeeder;
 import rs.ftn.recipeapp.domain.SessionManager;
+import rs.ftn.recipeapp.notification.NotificationWatcher;
+import rs.ftn.recipeapp.notification.SystemNotifier;
 import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
+import rs.ftn.recipeapp.ui.notifications.NotificationsFragment;
 
 public class MainActivity extends AppCompatActivity {
+    private final NotificationWatcher watcher = new NotificationWatcher();
+    private FirebaseAuth.AuthStateListener authListener;
+    private final ActivityResultLauncher<String> permissionRequest = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> { });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,20 +62,54 @@ public class MainActivity extends AppCompatActivity {
                 clearBackStack();
                 show(new AdminFragment(), true);
             } else {
-                show(screen(getString(R.string.notifications), false), true);
+                openNotifications();
             }
             return true;
         });
-        SessionManager.checkAdmin(this, isAdmin ->
-                toolbar.getMenu().findItem(R.id.action_admin).setVisible(isAdmin));
+
+        authListener = auth -> {
+            watcher.start(this, SessionManager.getUserId(this));
+            SessionManager.checkAdmin(this, isAdmin ->
+                    toolbar.getMenu().findItem(R.id.action_admin).setVisible(isAdmin));
+        };
+        FirebaseAuth.getInstance().addAuthStateListener(authListener);
 
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_home);
+            handleIntent(getIntent());
+        }
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this,
+                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            permissionRequest.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
         DatabaseSeeder.seedIfNeeded();
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleIntent(intent);
+    }
 
+    @Override
+    protected void onDestroy() {
+        FirebaseAuth.getInstance().removeAuthStateListener(authListener);
+        watcher.stop();
+        super.onDestroy();
+    }
+
+    private void handleIntent(Intent intent) {
+        if (intent.getBooleanExtra(SystemNotifier.EXTRA_OPEN_NOTIFICATIONS, false)) {
+            openNotifications();
+        }
+    }
+
+    private void openNotifications() {
+        clearBackStack();
+        show(new NotificationsFragment(), true);
+    }
+
+    // Kolege ovdje zamjenjuju placeholder svojim fragmentima.
     private Fragment screen(String title, boolean isPublic) {
         if (!isPublic && !SessionManager.isLoggedIn()) {
             return PlaceholderFragment.newInstance(getString(R.string.login_required));
