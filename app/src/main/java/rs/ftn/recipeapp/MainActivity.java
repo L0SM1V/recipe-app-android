@@ -1,8 +1,15 @@
 package rs.ftn.recipeapp;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -13,12 +20,21 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 import rs.ftn.recipeapp.data.seed.DatabaseSeeder;
 import rs.ftn.recipeapp.domain.SessionManager;
+import rs.ftn.recipeapp.notification.NotificationWatcher;
+import rs.ftn.recipeapp.notification.SystemNotifier;
+import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
+import rs.ftn.recipeapp.ui.notifications.NotificationsFragment;
 
 public class MainActivity extends AppCompatActivity {
+    private final NotificationWatcher watcher = new NotificationWatcher();
+    private FirebaseAuth.AuthStateListener authListener;
+    private final ActivityResultLauncher<String> permissionRequest = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> { });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,29 +51,74 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             boolean isPublic = id == R.id.nav_home || id == R.id.nav_map;
-            getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            clearBackStack();
             show(screen(String.valueOf(item.getTitle()), isPublic), false);
             return true;
         });
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
-            show(screen(getString(R.string.notifications), false), true);
+            if (item.getItemId() == R.id.action_admin) {
+                clearBackStack();
+                show(new AdminFragment(), true);
+            } else {
+                openNotifications();
+            }
             return true;
         });
 
+        authListener = auth -> {
+            watcher.start(this, SessionManager.getUserId(this));
+            SessionManager.checkAdmin(this, isAdmin ->
+                    toolbar.getMenu().findItem(R.id.action_admin).setVisible(isAdmin));
+        };
+        FirebaseAuth.getInstance().addAuthStateListener(authListener);
+
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_home);
+            handleIntent(getIntent());
+        }
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this,
+                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            permissionRequest.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
         DatabaseSeeder.seedIfNeeded();
     }
 
-    // Replace placeholder with actual fragments
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleIntent(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        FirebaseAuth.getInstance().removeAuthStateListener(authListener);
+        watcher.stop();
+        super.onDestroy();
+    }
+
+    private void handleIntent(Intent intent) {
+        if (intent.getBooleanExtra(SystemNotifier.EXTRA_OPEN_NOTIFICATIONS, false)) {
+            openNotifications();
+        }
+    }
+
+    private void openNotifications() {
+        clearBackStack();
+        show(new NotificationsFragment(), true);
+    }
+
+    // Kolege ovdje zamjenjuju placeholder svojim fragmentima.
     private Fragment screen(String title, boolean isPublic) {
         if (!isPublic && !SessionManager.isLoggedIn()) {
             return PlaceholderFragment.newInstance(getString(R.string.login_required));
         }
         return PlaceholderFragment.newInstance(title);
+    }
+
+    private void clearBackStack() {
+        getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
     }
 
     private void show(Fragment fragment, boolean addToBackStack) {
