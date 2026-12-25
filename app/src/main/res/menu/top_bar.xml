@@ -2,6 +2,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/action_notifications" android:icon="@drawable/ic_notifications"
         android:title="@string/notifications" app:showAsAction="always"/>
+    <item android:id="@+id/action_suggest" android:title="@string/suggest_category"
+        app:showAsAction="never"/>
     <item android:id="@+id/action_admin" android:title="@string/admin"
         android:visible="false" app:showAsAction="never"/>
 </menu>
