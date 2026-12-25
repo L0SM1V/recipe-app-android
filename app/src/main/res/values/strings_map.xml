@@ -3,4 +3,17 @@
     <string name="by_author">Region autora</string>
     <string name="recipe_details">Autor: %1$s\nMesto: %2$s\nOcena: %3$s</string>
     <string name="close">Zatvori</string>
+    <string name="search_hint">Država ili regija</string>
+    <string name="filters">Filteri</string>
+    <string name="apply">Primeni</string>
+    <string name="clear">Poništi</string>
+    <string name="dish_type">Tip jela</string>
+    <string name="meal_type">Tip obroka</string>
+    <string name="country">Država</string>
+    <string name="region_label">Regija</string>
+    <string name="min_rating">Najmanja ocena</string>
+    <string name="min_minutes">Vreme od (minuta)</string>
+    <string name="max_minutes">Vreme do (minuta)</string>
+    <string name="all">Sve</string>
+    <string name="place_not_found">Mesto nije pronađeno</string>
 </resources>
