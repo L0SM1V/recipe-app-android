@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">RecipeApp</string>
+    <string name="nav_home">Početna</string>
+    <string name="nav_map">Mapa</string>
+    <string name="nav_pantry">Namirnice</string>
+    <string name="nav_shopping">Kupovina</string>
+    <string name="nav_profile">Profil</string>
+    <string name="notifications">Notifikacije</string>
+    <string name="login_required">Potrebna je prijava</string>
 </resources>
