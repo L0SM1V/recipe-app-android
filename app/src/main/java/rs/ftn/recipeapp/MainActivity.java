@@ -30,6 +30,8 @@ import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
 import rs.ftn.recipeapp.ui.notifications.NotificationsFragment;
 import rs.ftn.recipeapp.ui.suggestion.SuggestCategoryFragment;
+import rs.ftn.recipeapp.data.seed.MapRecipeSeeder;
+import rs.ftn.recipeapp.ui.map.MapFragment;
 
 public class MainActivity extends AppCompatActivity {
     private final NotificationWatcher watcher = new NotificationWatcher();
@@ -87,6 +89,7 @@ public class MainActivity extends AppCompatActivity {
             permissionRequest.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
         DatabaseSeeder.seedIfNeeded();
+        MapRecipeSeeder.seedIfNeeded();
     }
 
     @Override
@@ -115,6 +118,9 @@ public class MainActivity extends AppCompatActivity {
 
     // Kolege ovdje zamjenjuju placeholder svojim fragmentima.
     private Fragment screen(String title, boolean isPublic) {
+        if (title.equals(getString(R.string.nav_map))) {
+            return new MapFragment();
+        }
         if (!isPublic && !SessionManager.isLoggedIn()) {
             return PlaceholderFragment.newInstance(getString(R.string.login_required));
         }
