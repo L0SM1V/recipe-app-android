@@ -7,4 +7,8 @@
     <string name="nav_profile">Profil</string>
     <string name="notifications">Notifikacije</string>
     <string name="login_required">Potrebna je prijava</string>
+    <string name="no_notifications">Nema notifikacija</string>
+    <string name="mark_read">Označi kao pročitanu</string>
+    <string name="mark_unread">Označi kao nepročitanu</string>
+    <string name="notification_channel">Obaveštenja</string>
 </resources>
