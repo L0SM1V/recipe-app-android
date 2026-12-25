@@ -14,6 +14,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import rs.ftn.recipeapp.data.seed.DatabaseSeeder;
 import rs.ftn.recipeapp.domain.SessionManager;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
 
@@ -48,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_home);
         }
+        DatabaseSeeder.seedIfNeeded();
     }
 
     // Replace placeholder with actual fragments
