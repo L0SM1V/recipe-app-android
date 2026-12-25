@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#B3541E</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="secondary">#5B7B3A</color>
+    <color name="branded_ingredient">#1565C0</color>
 </resources>
