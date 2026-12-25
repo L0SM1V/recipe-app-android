@@ -24,7 +24,6 @@ import com.google.firebase.auth.FirebaseAuth;
 
 import rs.ftn.recipeapp.data.seed.DatabaseSeeder;
 import rs.ftn.recipeapp.domain.SessionManager;
-import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.notification.NotificationWatcher;
 import rs.ftn.recipeapp.notification.SystemNotifier;
 import rs.ftn.recipeapp.ui.admin.AdminFragment;
@@ -65,16 +64,8 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 openNotifications();
             }
-            if (item.getItemId() == R.id.action_admin) {
-                clearBackStack();
-                show(new AdminFragment(), true);
-            } else {
-                show(screen(getString(R.string.notifications), false), true);
-            }
             return true;
         });
-        SessionManager.checkAdmin(this, isAdmin ->
-                toolbar.getMenu().findItem(R.id.action_admin).setVisible(isAdmin));
 
         authListener = auth -> {
             watcher.start(this, SessionManager.getUserId(this));
@@ -93,7 +84,6 @@ public class MainActivity extends AppCompatActivity {
         }
         DatabaseSeeder.seedIfNeeded();
     }
-
 
     @Override
     protected void onNewIntent(Intent intent) {
