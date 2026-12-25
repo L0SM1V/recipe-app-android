@@ -13,4 +13,5 @@ public final class Collections {
     public static final String ALLERGENS = "allergens";
     public static final String NOTIFICATIONS = "notifications";
     public static final String IMAGES = "images";
+    public static final String SUGGESTIONS = "categorySuggestions";
 }

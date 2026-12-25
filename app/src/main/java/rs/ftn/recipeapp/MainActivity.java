@@ -29,6 +29,7 @@ import rs.ftn.recipeapp.notification.SystemNotifier;
 import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
 import rs.ftn.recipeapp.ui.notifications.NotificationsFragment;
+import rs.ftn.recipeapp.ui.suggestion.SuggestCategoryFragment;
 
 public class MainActivity extends AppCompatActivity {
     private final NotificationWatcher watcher = new NotificationWatcher();
@@ -61,6 +62,9 @@ public class MainActivity extends AppCompatActivity {
             if (item.getItemId() == R.id.action_admin) {
                 clearBackStack();
                 show(new AdminFragment(), true);
+            } else if (item.getItemId() == R.id.action_suggest) {
+                clearBackStack();
+                show(new SuggestCategoryFragment(), true);
             } else {
                 openNotifications();
             }

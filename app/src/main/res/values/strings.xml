@@ -7,10 +7,6 @@
     <string name="nav_profile">Profil</string>
     <string name="notifications">Notifikacije</string>
     <string name="login_required">Potrebna je prijava</string>
-    <string name="no_notifications">Nema notifikacija</string>
-    <string name="mark_read">Označi kao pročitanu</string>
-    <string name="mark_unread">Označi kao nepročitanu</string>
-    <string name="notification_channel">Obaveštenja</string>
     <string name="admin">Administracija</string>
     <string name="meal_types">Tipovi obroka</string>
     <string name="dish_types">Tipovi jela</string>
@@ -28,4 +24,20 @@
     <string name="error_name_exists">Stavka sa tim nazivom već postoji</string>
     <string name="error_in_use">Stavka se koristi i ne može se obrisati</string>
     <string name="error_generic">Operacija nije uspela</string>
+    <string name="no_notifications">Nema notifikacija</string>
+    <string name="mark_read">Označi kao pročitanu</string>
+    <string name="mark_unread">Označi kao nepročitanu</string>
+    <string name="notification_channel">Obaveštenja</string>
+    <string name="suggest_category">Predloži kategoriju</string>
+    <string name="suggestions">Predlozi kategorija</string>
+    <string name="ingredient_hint">Namirnica</string>
+    <string name="category_hint">Naziv kategorije</string>
+    <string name="explanation_hint">Objašnjenje (opciono)</string>
+    <string name="comment_hint">Komentar (opciono)</string>
+    <string name="send">Pošalji</string>
+    <string name="sent">Predlog je poslat</string>
+    <string name="error_ingredient">Izaberite namirnicu iz liste</string>
+    <string name="accept">Prihvati</string>
+    <string name="reject">Odbij</string>
+    <string name="other_category">Druga kategorija</string>
 </resources>
