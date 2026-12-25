@@ -1,4 +1,4 @@
-package com.example.recipeapp;
+package rs.ftn.recipeapp;
 
 import android.os.Bundle;
 
@@ -7,6 +7,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import rs.ftn.recipeapp.R;
 
 public class MainActivity extends AppCompatActivity {
 
