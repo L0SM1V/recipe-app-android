@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.recipeapp"
+    namespace = "rs.ftn.recipeapp"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.recipeapp"
+        applicationId = "rs.ftn.recipeapp"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
