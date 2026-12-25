@@ -16,6 +16,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import rs.ftn.recipeapp.data.seed.DatabaseSeeder;
 import rs.ftn.recipeapp.domain.SessionManager;
+import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -35,16 +36,23 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             boolean isPublic = id == R.id.nav_home || id == R.id.nav_map;
-            getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            clearBackStack();
             show(screen(String.valueOf(item.getTitle()), isPublic), false);
             return true;
         });
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
-            show(screen(getString(R.string.notifications), false), true);
+            if (item.getItemId() == R.id.action_admin) {
+                clearBackStack();
+                show(new AdminFragment(), true);
+            } else {
+                show(screen(getString(R.string.notifications), false), true);
+            }
             return true;
         });
+        SessionManager.checkAdmin(this, isAdmin ->
+                toolbar.getMenu().findItem(R.id.action_admin).setVisible(isAdmin));
 
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_home);
@@ -52,12 +60,16 @@ public class MainActivity extends AppCompatActivity {
         DatabaseSeeder.seedIfNeeded();
     }
 
-    // Replace placeholder with actual fragments
+
     private Fragment screen(String title, boolean isPublic) {
         if (!isPublic && !SessionManager.isLoggedIn()) {
             return PlaceholderFragment.newInstance(getString(R.string.login_required));
         }
         return PlaceholderFragment.newInstance(title);
+    }
+
+    private void clearBackStack() {
+        getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
     }
 
     private void show(Fragment fragment, boolean addToBackStack) {
