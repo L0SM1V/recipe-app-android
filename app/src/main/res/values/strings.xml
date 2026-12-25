@@ -11,4 +11,21 @@
     <string name="mark_read">Označi kao pročitanu</string>
     <string name="mark_unread">Označi kao nepročitanu</string>
     <string name="notification_channel">Obaveštenja</string>
+    <string name="admin">Administracija</string>
+    <string name="meal_types">Tipovi obroka</string>
+    <string name="dish_types">Tipovi jela</string>
+    <string name="diet_types">Tipovi ishrane</string>
+    <string name="ingredient_categories">Kategorije namirnica</string>
+    <string name="allergens">Alergeni</string>
+    <string name="add">Dodaj</string>
+    <string name="edit">Izmeni</string>
+    <string name="delete">Obriši</string>
+    <string name="save">Sačuvaj</string>
+    <string name="cancel">Otkaži</string>
+    <string name="name_hint">Naziv</string>
+    <string name="delete_confirm">Obrisati „%1$s“?</string>
+    <string name="error_name_empty">Naziv je obavezan</string>
+    <string name="error_name_exists">Stavka sa tim nazivom već postoji</string>
+    <string name="error_in_use">Stavka se koristi i ne može se obrisati</string>
+    <string name="error_generic">Operacija nije uspela</string>
 </resources>

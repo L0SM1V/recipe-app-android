@@ -48,4 +48,20 @@ public final class SessionManager {
         return DEV_ADMIN
                 && (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
     }
+
+    public static void checkAdmin(Context context, Consumer<Boolean> result) {
+        boolean debug = (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (debug && DEV_ADMIN) {
+            result.accept(true);
+            return;
+        }
+        if (!isLoggedIn()) {
+            result.accept(false);
+            return;
+        }
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseFirestore.getInstance().collection(Collections.USERS).document(uid).get()
+                .addOnSuccessListener(doc -> result.accept("ADMIN".equals(doc.getString("role"))))
+                .addOnFailureListener(e -> result.accept(false));
+    }
 }
