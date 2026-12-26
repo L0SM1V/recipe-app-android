@@ -40,4 +40,5 @@
     <string name="accept">Prihvati</string>
     <string name="reject">Odbij</string>
     <string name="other_category">Druga kategorija</string>
+    <string name="no_suggestions">Nema novih predloga</string>
 </resources>

@@ -41,6 +41,7 @@ public class SuggestionReviewFragment extends Fragment {
             items = data;
             List<String> rows = new ArrayList<>();
             for (CategorySuggestion s : data) rows.add(s.ingredientName + " → " + s.proposedName);
+            if (data.isEmpty()) rows.add(getString(R.string.no_suggestions));
             list.setAdapter(new ArrayAdapter<>(requireContext(),
                     android.R.layout.simple_list_item_1, rows));
         });
@@ -49,7 +50,9 @@ public class SuggestionReviewFragment extends Fragment {
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             viewModel.messageShown();
         });
-        list.setOnItemClickListener((parent, row, position, id) -> showDecision(items.get(position)));
+        list.setOnItemClickListener((parent, row, position, id) -> {
+            if (position < items.size()) showDecision(items.get(position));
+        });
         viewModel.listenPending();
     }
 
