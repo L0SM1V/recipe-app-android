@@ -23,15 +23,16 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
 import rs.ftn.recipeapp.data.seed.DatabaseSeeder;
+import rs.ftn.recipeapp.data.seed.MapRecipeSeeder;
 import rs.ftn.recipeapp.domain.SessionManager;
 import rs.ftn.recipeapp.notification.NotificationWatcher;
 import rs.ftn.recipeapp.notification.SystemNotifier;
 import rs.ftn.recipeapp.ui.admin.AdminFragment;
 import rs.ftn.recipeapp.ui.common.PlaceholderFragment;
+import rs.ftn.recipeapp.ui.home.HomeFragment;
+import rs.ftn.recipeapp.ui.map.MapFragment;
 import rs.ftn.recipeapp.ui.notifications.NotificationsFragment;
 import rs.ftn.recipeapp.ui.suggestion.SuggestCategoryFragment;
-import rs.ftn.recipeapp.data.seed.MapRecipeSeeder;
-import rs.ftn.recipeapp.ui.map.MapFragment;
 
 public class MainActivity extends AppCompatActivity {
     private final NotificationWatcher watcher = new NotificationWatcher();
@@ -118,6 +119,9 @@ public class MainActivity extends AppCompatActivity {
 
     // Kolege ovdje zamjenjuju placeholder svojim fragmentima.
     private Fragment screen(String title, boolean isPublic) {
+        if (title.equals(getString(R.string.nav_home))) {
+            return new HomeFragment();
+        }
         if (title.equals(getString(R.string.nav_map))) {
             return new MapFragment();
         }
