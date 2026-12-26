@@ -20,7 +20,8 @@ public class HomeRepository {
     /** Ocjene od zadanog datuma, grupisane po ID-u recepta. */
     public ListenerRegistration listenRatings(Date from,
                                               DataCallback<Map<String, List<Integer>>> callback) {
-        return db.collectionGroup("ratings").whereGreaterThanOrEqualTo("updatedAt", from)
+        // bez where uslova, pa indeks nije potreban; datum se provjerava ovdje
+        return db.collectionGroup("ratings")
                 .addSnapshotListener((snapshot, error) -> {
                     if (error != null) {
                         callback.onError(error);
@@ -31,7 +32,10 @@ public class HomeRepository {
                     for (DocumentSnapshot doc : snapshot) {
                         DocumentReference recipe = doc.getReference().getParent().getParent();
                         Long value = doc.getLong("value");
-                        if (recipe == null || value == null) continue;
+                        Date updated = doc.getDate("updatedAt",
+                                DocumentSnapshot.ServerTimestampBehavior.ESTIMATE);
+                        if (recipe == null || value == null
+                                || updated == null || updated.before(from)) continue;
                         ratings.computeIfAbsent(recipe.getId(), key -> new ArrayList<>())
                                 .add(value.intValue());
                     }
