@@ -47,6 +47,7 @@ import rs.ftn.recipeapp.data.model.Recipe;
 import rs.ftn.recipeapp.data.model.ReferenceItem;
 import rs.ftn.recipeapp.domain.MapClusterer;
 import rs.ftn.recipeapp.domain.MapFilter;
+import rs.ftn.recipeapp.ui.common.RecipeNavigator;
 
 public class MapFragment extends Fragment {
     private MapView map;
@@ -187,14 +188,9 @@ public class MapFragment extends Fragment {
         return recipe.ratingCount > 0 ? text + " · ★ " + ratingText(recipe) : text;
     }
 
-    // Kada stranica recepta bude gotova, ovdje se otvara.
     private void showRecipe(Recipe recipe) {
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(recipe.title)
-                .setMessage(getString(R.string.recipe_details,
-                        recipe.authorName, placeText(recipe), ratingText(recipe)))
-                .setPositiveButton(R.string.close, null)
-                .show();
+        RecipeNavigator.open(requireContext(), recipe, getString(R.string.recipe_details,
+                recipe.authorName, placeText(recipe), ratingText(recipe)));
     }
 
     private void showFilters() {
