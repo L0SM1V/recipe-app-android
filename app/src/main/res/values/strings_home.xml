@@ -1,0 +1,9 @@
+<resources>
+    <string name="home_popular">Popularni</string>
+    <string name="home_latest">Najnoviji</string>
+    <string name="home_cookable">Mogu da napravim</string>
+    <string name="home_viewed">Nedavno pregledani</string>
+    <string name="home_cooked">Nedavno pripremani</string>
+    <string name="home_empty">Nema recepata za prikaz</string>
+    <string name="start_cooking_test">Pokreni kuvanje (test)</string>
+</resources>
