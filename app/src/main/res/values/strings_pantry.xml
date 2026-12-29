@@ -1,0 +1,14 @@
+<resources>
+    <string name="pantry_empty">Nemate unetih namirnica</string>
+    <string name="brand_hint">Brend (opciono)</string>
+    <string name="quantity_hint">Količina (opciono)</string>
+    <string name="unit_label">Merna jedinica</string>
+    <string name="pick_expiry">Izaberi rok trajanja (opciono)</string>
+    <string name="clear_expiry">Ukloni rok</string>
+    <string name="expires_on">Rok trajanja: %1$s</string>
+    <string name="expired_on">Rok je istekao: %1$s</string>
+    <string name="error_quantity">Količina mora biti broj veći od nule</string>
+    <string name="expiry_title">Rok trajanja namirnice</string>
+    <string name="expiry_soon">%1$s: rok trajanja je %2$s</string>
+    <string name="expiry_passed">%1$s: rok trajanja je istekao %2$s</string>
+</resources>
