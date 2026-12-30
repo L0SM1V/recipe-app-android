@@ -26,6 +26,20 @@ public class NotificationRepository {
                 .addOnFailureListener(e -> Log.e(TAG, "Send failed", e));
     }
 
+    /** Samo upisuje zapis, za notifikaciju koja je vec prikazana preko SystemNotifier. */
+    public void saveDelivered(String userId, String type, String title, String message,
+                              String targetId) {
+        AppNotification notification = new AppNotification();
+        notification.userId = userId;
+        notification.type = type;
+        notification.title = title;
+        notification.message = message;
+        notification.targetId = targetId;
+        notification.delivered = true;
+        db.collection(Collections.NOTIFICATIONS).add(notification)
+                .addOnFailureListener(e -> Log.e(TAG, "Save failed", e));
+    }
+
     public void sendToAdmins(String type, String title, String message, String targetId) {
         db.collection(Collections.USERS).whereEqualTo("role", "ADMIN").get()
                 .addOnSuccessListener(admins -> {

@@ -14,4 +14,5 @@ public final class Collections {
     public static final String NOTIFICATIONS = "notifications";
     public static final String IMAGES = "images";
     public static final String SUGGESTIONS = "categorySuggestions";
+    public static final String PANTRY = "pantry"; // podkolekcija korisnika
 }
