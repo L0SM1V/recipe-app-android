@@ -25,6 +25,7 @@ import rs.ftn.recipeapp.data.repository.PantryRepository;
 import rs.ftn.recipeapp.data.repository.ProductRepository;
 import rs.ftn.recipeapp.data.repository.ReferenceRepository;
 import rs.ftn.recipeapp.data.repository.SuggestionRepository;
+import rs.ftn.recipeapp.domain.IngredientNames;
 import rs.ftn.recipeapp.domain.PantryRules;
 
 public class PantryViewModel extends AndroidViewModel {
@@ -72,16 +73,9 @@ public class PantryViewModel extends AndroidViewModel {
 
     public void messageShown() { message.setValue(null); }
 
-    public static String label(Ingredient i) {
-        return i.branded && i.brand != null ? i.name + " (" + i.brand + ")" : i.name;
-    }
-
     @Nullable
     public Ingredient find(String label) {
-        for (Ingredient i : ingredients.getValue()) {
-            if (label(i).equalsIgnoreCase(label.trim())) return i;
-        }
-        return null;
+        return IngredientNames.find(ingredients.getValue(), label);
     }
 
     /** old == null znaci nova stavka. Vraca true ako je forma ispravna. */
@@ -165,7 +159,7 @@ public class PantryViewModel extends AndroidViewModel {
         product.barcode = barcode;
         Ingredient saved = findByBarcode(barcode);
         if (saved != null) {
-            product.name = label(saved);
+            product.name = IngredientNames.label(saved);
             product.brand = saved.brand;
         }
         scanned.setValue(product);

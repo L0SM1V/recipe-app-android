@@ -21,9 +21,9 @@ import java.util.List;
 
 import rs.ftn.recipeapp.R;
 import rs.ftn.recipeapp.data.local.PantryItem;
-import rs.ftn.recipeapp.data.model.Ingredient;
 import rs.ftn.recipeapp.data.model.Product;
 import rs.ftn.recipeapp.data.model.ReferenceItem;
+import rs.ftn.recipeapp.domain.IngredientNames;
 import rs.ftn.recipeapp.domain.PantryRules;
 
 /** Forma poslije skeniranja: novi proizvod ili povecanje kolicine postojeceg. */
@@ -50,12 +50,8 @@ final class ProductDialog {
         EditText brand = form.findViewById(R.id.brand);
         form.findViewById(R.id.existing).setVisibility(View.GONE);
 
-        List<String> labels = new ArrayList<>();
-        for (Ingredient i : viewModel.getIngredients().getValue()) {
-            labels.add(PantryViewModel.label(i));
-        }
-        name.setAdapter(new ArrayAdapter<>(context,
-                android.R.layout.simple_dropdown_item_1line, labels));
+        name.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_dropdown_item_1line,
+                IngredientNames.labels(viewModel.getIngredients().getValue())));
         List<ReferenceItem> categories = viewModel.getCategories();
         List<String> categoryNames = new ArrayList<>();
         int other = 0;

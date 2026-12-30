@@ -36,6 +36,7 @@ import java.util.List;
 import rs.ftn.recipeapp.R;
 import rs.ftn.recipeapp.data.local.PantryItem;
 import rs.ftn.recipeapp.data.model.Ingredient;
+import rs.ftn.recipeapp.domain.IngredientNames;
 import rs.ftn.recipeapp.domain.PantryRules;
 import rs.ftn.recipeapp.domain.SessionManager;
 
@@ -182,12 +183,9 @@ public class PantryFragment extends Fragment implements PantryAdapter.Listener {
             if (units.contains(selected.unit)) unit.setSelection(units.indexOf(selected.unit));
             if (selected.branded) brand.setText(selected.brand);
         });
-        Observer<List<Ingredient>> loaded = ingredients -> {
-            List<String> labels = new ArrayList<>();
-            for (Ingredient i : ingredients) labels.add(PantryViewModel.label(i));
-            ingredient.setAdapter(new ArrayAdapter<>(requireContext(),
-                    android.R.layout.simple_dropdown_item_1line, labels));
-        };
+        Observer<List<Ingredient>> loaded = ingredients -> ingredient.setAdapter(
+                new ArrayAdapter<>(requireContext(), android.R.layout.simple_dropdown_item_1line,
+                        IngredientNames.labels(ingredients)));
         viewModel.getIngredients().observe(getViewLifecycleOwner(), loaded);
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
