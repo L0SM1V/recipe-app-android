@@ -33,6 +33,7 @@ import rs.ftn.recipeapp.ui.home.HomeFragment;
 import rs.ftn.recipeapp.ui.map.MapFragment;
 import rs.ftn.recipeapp.ui.notifications.NotificationsFragment;
 import rs.ftn.recipeapp.ui.pantry.PantryFragment;
+import rs.ftn.recipeapp.ui.shopping.ShoppingFragment;
 import rs.ftn.recipeapp.ui.suggestion.SuggestCategoryFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -128,6 +129,9 @@ public class MainActivity extends AppCompatActivity {
         }
         if (title.equals(getString(R.string.nav_pantry))) {
             return new PantryFragment();
+        }
+        if (title.equals(getString(R.string.nav_shopping))) {
+            return new ShoppingFragment();
         }
         if (!isPublic && !SessionManager.isLoggedIn()) {
             return PlaceholderFragment.newInstance(getString(R.string.login_required));
