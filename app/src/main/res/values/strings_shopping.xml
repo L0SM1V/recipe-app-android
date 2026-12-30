@@ -1,0 +1,26 @@
+<resources>
+    <string name="shopping_active">Aktivne</string>
+    <string name="shopping_archive">Arhiva</string>
+    <string name="shopping_empty">Nemate aktivnih lista za kupovinu</string>
+    <string name="archive_empty">Arhiva je prazna</string>
+    <string name="list_empty">Lista je prazna</string>
+    <string name="new_list">Nova lista</string>
+    <string name="pick_shopping_date">Izaberi vreme kupovine (opciono)</string>
+    <string name="clear_shopping_date">Ukloni vreme</string>
+    <string name="planned_for">Planirana kupovina: %1$s</string>
+    <string name="permanent_label">Trajno aktivna lista</string>
+    <string name="permanent_help">Ne arhivira se sama kada je sve kupljeno.</string>
+    <string name="permanent_list">trajna</string>
+    <string name="bought_count">Kupljeno: %1$d od %2$d</string>
+    <string name="created_on">Napravljena: %1$s</string>
+    <string name="archived_on">Arhivirana: %1$s</string>
+    <string name="error_date_past">Izaberite vreme u budućnosti</string>
+    <string name="mark_all">Sve kupljeno</string>
+    <string name="archive_list">Arhiviraj</string>
+    <string name="reactivate_list">Aktiviraj ponovo</string>
+    <string name="copy_list">Nova na osnovu ove</string>
+    <string name="list_created">Lista je napravljena</string>
+    <string name="list_archived">Lista je premeštena u arhivu</string>
+    <string name="shopping_reminder_title">Podsetnik za kupovinu</string>
+    <string name="shopping_reminder_message">Vreme je za kupovinu: %1$s</string>
+</resources>
