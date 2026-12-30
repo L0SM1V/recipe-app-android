@@ -145,6 +145,7 @@ public class PantrySyncWorker extends Worker {
         data.put("unit", item.unit);
         data.put("expiryDate", item.expiryDate == null ? null : new Date(item.expiryDate));
         data.put("barcode", item.barcode);
+        data.put("packageQuantity", item.packageQuantity);
         data.put("expiryNotified", item.expiryNotified);
         return data;
     }
@@ -162,6 +163,7 @@ public class PantrySyncWorker extends Worker {
         Date expiry = doc.getDate("expiryDate");
         item.expiryDate = expiry == null ? null : expiry.getTime();
         item.barcode = doc.getString("barcode");
+        item.packageQuantity = doc.getDouble("packageQuantity");
         item.expiryNotified = Boolean.TRUE.equals(doc.getBoolean("expiryNotified"));
         item.synced = true;
         return item;

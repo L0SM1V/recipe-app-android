@@ -15,6 +15,7 @@ public class PantryItem {
     public String unit;
     public Long expiryDate;
     public String barcode;
+    public Double packageQuantity; // jedno pakovanje, za ponovno skeniranje
     public boolean expiryNotified;
 
     // samo lokalno, za sinhronizaciju
