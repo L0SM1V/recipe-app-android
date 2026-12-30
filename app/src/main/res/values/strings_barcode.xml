@@ -1,0 +1,20 @@
+<resources>
+    <string name="scan">Skeniraj</string>
+    <string name="scan_prompt">Usmerite kameru ka bar-kodu</string>
+    <string name="barcode_title">Unesite bar-kod</string>
+    <string name="barcode_hint">Broj ispod bar-koda</string>
+    <string name="search">Pretraži</string>
+    <string name="error_barcode">Bar-kod mora imati od 8 do 14 cifara</string>
+    <string name="camera_denied">Bez dozvole za kameru bar-kod možete uneti ručno</string>
+    <string name="product_searching">Tražim proizvod…</string>
+    <string name="product_not_found">Proizvod nije pronađen, unesite podatke ručno</string>
+    <string name="product_lookup_failed">Pretraga nije uspela, unesite podatke ručno</string>
+    <string name="new_product">Novi proizvod</string>
+    <string name="product_name_help">Izaberite postojeću namirnicu (npr. Mleko) ako želite da se računa u receptima.</string>
+    <string name="category_label">Kategorija</string>
+    <string name="package_hint">Količina u jednom pakovanju</string>
+    <string name="pieces_label">Broj komada</string>
+    <string name="error_pieces">Broj komada mora biti veći od nule</string>
+    <string name="increase_quantity">Povećaj količinu</string>
+    <string name="product_exists">%1$s je već na spisku. Trenutna količina: %2$s</string>
+</resources>

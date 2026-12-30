@@ -23,6 +23,10 @@ public interface PantryDao {
             + "AND expiryDate IS NOT NULL AND expiryDate <= :limit")
     List<PantryItem> getExpiring(String userId, long limit);
 
+    @Query("SELECT * FROM pantry WHERE userId = :userId AND deleted = 0 AND barcode = :barcode "
+            + "LIMIT 1")
+    PantryItem findByBarcode(String userId, String barcode);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void save(PantryItem item);
 
