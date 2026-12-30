@@ -1,19 +1,24 @@
 package rs.ftn.recipeapp.ui.pantry;
 
-import android.app.DatePickerDialog;
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -21,10 +26,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.journeyapps.barcodescanner.ScanContract;
+import com.journeyapps.barcodescanner.ScanOptions;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Calendar;
 import java.util.List;
 
 import rs.ftn.recipeapp.R;
@@ -35,6 +41,21 @@ import rs.ftn.recipeapp.domain.SessionManager;
 
 public class PantryFragment extends Fragment implements PantryAdapter.Listener {
     private PantryViewModel viewModel;
+    private final ActivityResultLauncher<ScanOptions> scanner = registerForActivityResult(
+            new ScanContract(), result -> {
+                if (result.getContents() == null) enterBarcode();
+                else viewModel.lookup(result.getContents());
+            });
+    private final ActivityResultLauncher<String> cameraPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    openScanner();
+                } else {
+                    Toast.makeText(requireContext(), R.string.camera_denied,
+                            Toast.LENGTH_LONG).show();
+                    enterBarcode();
+                }
+            });
 
     public PantryFragment() {
         super(R.layout.fragment_pantry);
@@ -44,11 +65,13 @@ public class PantryFragment extends Fragment implements PantryAdapter.Listener {
     public void onViewCreated(@NonNull View view, Bundle state) {
         TextView empty = view.findViewById(R.id.empty);
         View add = view.findViewById(R.id.add);
+        View scan = view.findViewById(R.id.scan);
         String userId = SessionManager.getUserId(requireContext());
         if (userId == null) {
             empty.setText(R.string.login_required);
             empty.setVisibility(View.VISIBLE);
             add.setVisibility(View.GONE);
+            scan.setVisibility(View.GONE);
             return;
         }
         PantryAdapter adapter = new PantryAdapter(this);
@@ -56,6 +79,7 @@ public class PantryFragment extends Fragment implements PantryAdapter.Listener {
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
         list.setAdapter(adapter);
         add.setOnClickListener(v -> showForm(null));
+        scan.setOnClickListener(v -> startScan());
 
         viewModel = new ViewModelProvider(this).get(PantryViewModel.class);
         viewModel.start(userId);
@@ -67,6 +91,54 @@ public class PantryFragment extends Fragment implements PantryAdapter.Listener {
             if (message == null) return;
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             viewModel.messageShown();
+        });
+        viewModel.getScanned().observe(getViewLifecycleOwner(), product -> {
+            if (product == null) return;
+            viewModel.scanShown();
+            new ProductDialog(requireContext(), viewModel).showNew(product);
+        });
+        viewModel.getExisting().observe(getViewLifecycleOwner(), item -> {
+            if (item == null) return;
+            viewModel.scanShown();
+            new ProductDialog(requireContext(), viewModel).showExisting(item);
+        });
+    }
+
+    private void startScan() {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+            openScanner();
+        } else {
+            cameraPermission.launch(Manifest.permission.CAMERA);
+        }
+    }
+
+    private void openScanner() {
+        scanner.launch(new ScanOptions()
+                .setDesiredBarcodeFormats(ScanOptions.PRODUCT_CODE_TYPES)
+                .setPrompt(getString(R.string.scan_prompt))
+                .setBeepEnabled(false)
+                .setOrientationLocked(false));
+    }
+
+    /** Rucni unos kada nema dozvole ili bar-kod nije procitan. */
+    private void enterBarcode() {
+        EditText input = new EditText(requireContext());
+        input.setHint(R.string.barcode_hint);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        FrameLayout box = new FrameLayout(requireContext());
+        int padding = (int) (24 * getResources().getDisplayMetrics().density);
+        box.setPadding(padding, 0, padding, 0);
+        box.addView(input);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.barcode_title)
+                .setView(box)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.search, null)
+                .show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (viewModel.lookup(input.getText().toString())) dialog.dismiss();
         });
     }
 
@@ -90,30 +162,19 @@ public class PantryFragment extends Fragment implements PantryAdapter.Listener {
         EditText brand = form.findViewById(R.id.brand);
         EditText quantity = form.findViewById(R.id.quantity);
         Spinner unit = form.findViewById(R.id.unit);
-        Button expiry = form.findViewById(R.id.expiry);
-        View clearExpiry = form.findViewById(R.id.clear_expiry);
+        ExpiryField expiry = new ExpiryField(form, item == null ? null : item.expiryDate);
 
         List<String> units = new ArrayList<>(Arrays.asList(PantryRules.UNITS));
         if (item != null && item.unit != null && !units.contains(item.unit)) units.add(item.unit);
         unit.setAdapter(new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_spinner_dropdown_item, units));
 
-        Long[] expiryDate = {item == null ? null : item.expiryDate};
         if (item != null) {
             ingredient.setText(item.name);
             brand.setText(item.brand);
             if (item.quantity != null) quantity.setText(PantryRules.formatQuantity(item.quantity));
             if (item.unit != null) unit.setSelection(units.indexOf(item.unit));
         }
-        showExpiry(expiry, clearExpiry, expiryDate[0]);
-        expiry.setOnClickListener(v -> pickDate(expiryDate[0], date -> {
-            expiryDate[0] = date;
-            showExpiry(expiry, clearExpiry, date);
-        }));
-        clearExpiry.setOnClickListener(v -> {
-            expiryDate[0] = null;
-            showExpiry(expiry, clearExpiry, null);
-        });
 
         ingredient.setOnItemClickListener((parent, v, position, id) -> {
             Ingredient selected = viewModel.find(String.valueOf(parent.getItemAtPosition(position)));
@@ -139,30 +200,9 @@ public class PantryFragment extends Fragment implements PantryAdapter.Listener {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (viewModel.save(item, ingredient.getText().toString(), brand.getText().toString(),
                     quantity.getText().toString(), String.valueOf(unit.getSelectedItem()),
-                    expiryDate[0])) {
+                    expiry.getDate())) {
                 dialog.dismiss();
             }
         });
-    }
-
-    private void showExpiry(Button expiry, View clear, @Nullable Long date) {
-        expiry.setText(date == null ? getString(R.string.pick_expiry)
-                : getString(R.string.expires_on, PantryRules.formatDate(date)));
-        clear.setVisibility(date == null ? View.GONE : View.VISIBLE);
-    }
-
-    private interface DateListener {
-        void onDate(long date);
-    }
-
-    private void pickDate(@Nullable Long current, DateListener listener) {
-        Calendar start = Calendar.getInstance();
-        if (current != null) start.setTimeInMillis(current);
-        new DatePickerDialog(requireContext(), (picker, year, month, day) -> {
-            Calendar picked = Calendar.getInstance();
-            picked.set(year, month, day);
-            listener.onDate(PantryRules.startOfDay(picked.getTimeInMillis()));
-        }, start.get(Calendar.YEAR), start.get(Calendar.MONTH),
-                start.get(Calendar.DAY_OF_MONTH)).show();
     }
 }
