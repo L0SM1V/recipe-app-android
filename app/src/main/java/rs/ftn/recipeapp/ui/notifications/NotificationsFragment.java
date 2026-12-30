@@ -10,6 +10,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import rs.ftn.recipeapp.R;
 import rs.ftn.recipeapp.data.model.AppNotification;
 import rs.ftn.recipeapp.domain.SessionManager;
@@ -46,6 +48,10 @@ public class NotificationsFragment extends Fragment implements NotificationAdapt
     public void onOpen(AppNotification n) {
         viewModel.setRead(n, true);
         // Ovdje se kasnije otvara ciljni ekran prema n.type i n.targetId.
+        if (AppNotification.INGREDIENT_EXPIRY.equals(n.type)) {
+            BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
+            nav.setSelectedItemId(R.id.nav_pantry);
+        }
     }
 
     @Override
