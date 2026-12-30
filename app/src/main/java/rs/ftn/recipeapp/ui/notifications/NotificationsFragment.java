@@ -6,6 +6,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,6 +16,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import rs.ftn.recipeapp.R;
 import rs.ftn.recipeapp.data.model.AppNotification;
 import rs.ftn.recipeapp.domain.SessionManager;
+import rs.ftn.recipeapp.ui.shopping.ShoppingListFragment;
 
 public class NotificationsFragment extends Fragment implements NotificationAdapter.Listener {
     private NotificationsViewModel viewModel;
@@ -48,9 +50,16 @@ public class NotificationsFragment extends Fragment implements NotificationAdapt
     public void onOpen(AppNotification n) {
         viewModel.setRead(n, true);
         // Ovdje se kasnije otvara ciljni ekran prema n.type i n.targetId.
+        BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
         if (AppNotification.INGREDIENT_EXPIRY.equals(n.type)) {
-            BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
             nav.setSelectedItemId(R.id.nav_pantry);
+        } else if (AppNotification.SHOPPING_REMINDER.equals(n.type)) {
+            FragmentManager manager = getParentFragmentManager();
+            nav.setSelectedItemId(R.id.nav_shopping);
+            manager.beginTransaction()
+                    .replace(R.id.fragment_container, ShoppingListFragment.newInstance(n.targetId))
+                    .addToBackStack(null)
+                    .commit();
         }
     }
 
